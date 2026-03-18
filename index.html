@@ -76,6 +76,7 @@
 
     /* HERO */
     .hero { background: var(--primary-dark); color: #fff; min-height: 480px; display: flex; align-items: stretch; overflow: hidden; }
+    .hero-inner { display: flex; align-items: stretch; max-width: 1280px; margin: 0 auto; width: 100%; }
     .hero-content { flex: 1; padding: 72px 64px; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; max-width: 640px; }
     .hero-eyebrow { font-size: 11px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-bottom: 18px; }
     .hero h1 { font-size: 50px; font-weight: 300; line-height: 1.08; margin-bottom: 18px; }
@@ -281,6 +282,7 @@
 
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-inner">
     <div class="hero-content">
       <div class="hero-eyebrow">Oregon's Premier Cannabis Market</div>
       <h1>Quality cannabis,<br><strong>9 locations</strong><br><em>across Oregon.</em></h1>
@@ -298,6 +300,7 @@
         <div class="pill-text"><strong id="hero-loc-name">Bend &ndash; Empire Ave.</strong>Open today &middot; 8am &ndash; 10pm</div>
       </div>
     </div>
+    </div><!-- /hero-inner -->
   </section>
 
   <!-- DEALS -->
