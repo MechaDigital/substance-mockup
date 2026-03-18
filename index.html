@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Substance Cannabis Market – Oregon's Premier Dispensary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* === DESIGN TOKENS — edit here to update everywhere === */
+    :root {
+      --primary:       #8b0e1a;
+      --primary-dark:  #6a0b14;
+      --primary-light: #a8121f;
+      --primary-muted: rgba(139,14,26,0.08);
+      --gold:          #C8A84B;
+      --gold-light:    #E8C96A;
+      --cream:         #F5F0E8;
+      --warm-white:    #FAFAF7;
+      --charcoal:      #1C1C1C;
+      --muted:         #6B6B65;
+      --border:        rgba(0,0,0,0.10);
+      --font:          'DM Sans', sans-serif;
+      --radius:        10px;
+      --radius-lg:     14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--warm-white); color: var(--charcoal); -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: var(--font); cursor: pointer; }
+
+    /* AGE GATE */
+    #age-gate { position: fixed; inset: 0; background: var(--primary-dark); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 24px; }
+    .gate-box { background: var(--cream); border-radius: 20px; padding: 52px 44px; max-width: 440px; width: 100%; text-align: center; }
+    .gate-logo { font-size: 11px; letter-spacing: 0.2em; color: var(--primary); text-transform: uppercase; font-weight: 600; margin-bottom: 10px; }
+    .gate-box h2 { font-size: 28px; font-weight: 600; color: var(--primary-dark); margin-bottom: 10px; line-height: 1.2; }
+    .gate-box p { font-size: 13px; color: var(--muted); margin-bottom: 32px; line-height: 1.65; }
+    .gate-links { font-size: 11px; color: var(--muted); margin-top: 18px; }
+    .gate-links a { color: var(--primary); text-decoration: underline; cursor: pointer; }
+    .btn-primary { display: block; width: 100%; padding: 15px; background: var(--primary); color: #fff; border: none; border-radius: var(--radius); font-size: 14px; font-weight: 500; margin-bottom: 10px; transition: background 0.2s; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { display: block; width: 100%; padding: 15px; background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius); font-size: 13px; transition: background 0.2s; }
+    .btn-secondary:hover { background: rgba(0,0,0,0.04); }
+
+    /* ANNOUNCEMENT */
+    #announcement { background: var(--primary); color: rgba(255,255,255,0.85); text-align: center; padding: 10px 16px; font-size: 12px; letter-spacing: 0.05em; }
+    #announcement strong { color: #fff; font-weight: 600; }
+    #announcement a { color: rgba(255,255,255,0.8); text-decoration: underline; }
+
+    /* HEADER */
+    header { background: var(--warm-white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .header-top { display: flex; align-items: center; gap: 16px; padding: 0 40px; height: 66px; max-width: 1280px; margin: 0 auto; }
+    .location-selector { display: flex; align-items: center; gap: 7px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 24px; cursor: pointer; font-size: 12px; font-weight: 500; color: var(--charcoal); background: var(--cream); transition: border-color 0.2s; white-space: nowrap; }
+    .location-selector:hover { border-color: var(--primary); }
+    .loc-dot { width: 7px; height: 7px; background: var(--primary); border-radius: 50%; flex-shrink: 0; }
+    .logo-wrap { flex: 1; display: flex; justify-content: center; }
+    .logo { font-size: 18px; font-weight: 600; letter-spacing: 0.14em; color: var(--primary-dark); text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+    .logo-mark { width: 30px; height: 30px; background: var(--primary); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .hdr-link { font-size: 12px; color: var(--muted); font-weight: 500; padding: 7px 11px; border-radius: 7px; transition: color 0.15s, background 0.15s; white-space: nowrap; }
+    .hdr-link:hover { color: var(--primary); background: var(--primary-muted); }
+    .hdr-link.gold { color: var(--gold); }
+    .hdr-link.gold:hover { background: rgba(200,168,75,0.1); }
+    .nav-badge { background: var(--gold); color: var(--primary-dark); font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 8px; letter-spacing: 0.04em; vertical-align: middle; }
+    .cart-btn { background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 22px; font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 7px; transition: background 0.2s; }
+    .cart-btn:hover { background: var(--primary-dark); }
+
+    /* NAV */
+    .nav-bar { border-top: 1px solid var(--border); }
+    .nav-bar-inner { display: flex; justify-content: center; align-items: center; gap: 2px; padding: 0 40px; height: 44px; max-width: 1280px; margin: 0 auto; }
+    .nav-item { font-size: 12.5px; color: var(--muted); font-weight: 500; padding: 6px 13px; border-radius: 22px; transition: all 0.15s; white-space: nowrap; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+    .nav-item:hover { background: var(--primary-muted); color: var(--primary); }
+    .nav-item.active { background: var(--primary); color: #fff; }
+
+    /* HERO */
+    .hero { background: var(--primary-dark); color: #fff; min-height: 480px; display: flex; align-items: stretch; overflow: hidden; }
+    .hero-content { flex: 1; padding: 72px 64px; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; max-width: 640px; }
+    .hero-eyebrow { font-size: 11px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-bottom: 18px; }
+    .hero h1 { font-size: 50px; font-weight: 300; line-height: 1.08; margin-bottom: 18px; }
+    .hero h1 strong { font-weight: 600; }
+    .hero h1 em { font-style: normal; color: var(--gold-light); }
+    .hero p { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.7; max-width: 420px; margin-bottom: 36px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .cta-gold { background: var(--gold); color: var(--primary-dark); border: none; padding: 14px 30px; border-radius: 26px; font-size: 13px; font-weight: 600; transition: background 0.2s; }
+    .cta-gold:hover { background: var(--gold-light); }
+    .cta-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 14px 30px; border-radius: 26px; font-size: 13px; font-weight: 500; transition: border-color 0.2s; }
+    .cta-ghost:hover { border-color: rgba(255,255,255,0.6); }
+    .hero-visual { width: 400px; flex-shrink: 0; background: var(--primary); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .hero-glow { position: absolute; inset: 0; opacity: 0.12; background: radial-gradient(circle at 45% 55%, #fff 0%, transparent 65%); }
+    .hero-icon { width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+    .hero-location-pill { position: absolute; bottom: 28px; left: 28px; background: rgba(90,9,16,0.92); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; z-index: 3; }
+    .open-dot { width: 8px; height: 8px; background: #4ebb62; border-radius: 50%; flex-shrink: 0; }
+    .pill-text { font-size: 11px; color: rgba(255,255,255,0.6); line-height: 1.4; }
+    .pill-text strong { color: #fff; display: block; font-size: 12px; margin-bottom: 1px; }
+
+    /* SECTIONS */
+    .section-wrap { padding: 60px 40px; }
+    .section-wrap.alt { background: var(--cream); }
+    .section-inner { max-width: 1280px; margin: 0 auto; }
+    .section-label { font-size: 11px; letter-spacing: 0.18em; color: var(--primary); text-transform: uppercase; font-weight: 600; margin-bottom: 6px; }
+    .section-title { font-size: 27px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px; }
+    .section-sub { font-size: 14px; color: var(--muted); margin-bottom: 36px; line-height: 1.55; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; }
+    .section-head-link { font-size: 12px; color: var(--primary); font-weight: 500; }
+    .section-head-link:hover { text-decoration: underline; }
+
+    /* DEALS */
+    .deals-strip { background: var(--primary-dark); padding: 56px 40px; }
+    .deals-strip .section-label { color: var(--gold); }
+    .deals-strip .section-title { color: #fff; }
+    .deals-strip .section-head-link { color: rgba(255,255,255,0.5); }
+    .deals-strip .section-head-link:hover { color: #fff; text-decoration: none; }
+    .deals-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .deal-card { background: var(--primary); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); overflow: hidden; }
+    .deal-img { height: 144px; background: rgba(0,0,0,0.18); display: flex; align-items: center; justify-content: center; position: relative; }
+    .deal-badge { position: absolute; top: 10px; left: 10px; background: var(--gold); color: var(--primary-dark); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.05em; }
+    .deal-body { padding: 14px 16px 18px; }
+    .deal-body h4 { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 5px; }
+    .deal-body p { font-size: 11.5px; color: rgba(255,255,255,0.5); line-height: 1.45; }
+    .deal-price { margin-top: 12px; display: flex; align-items: baseline; gap: 7px; }
+    .price-now { font-size: 17px; font-weight: 600; color: var(--gold); }
+    .price-was { font-size: 11px; color: rgba(255,255,255,0.28); text-decoration: line-through; }
+
+    /* LOCATION GRID */
+    .location-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .loc-card { background: var(--cream); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 20px 22px; cursor: pointer; transition: all 0.18s; position: relative; }
+    .loc-card:hover { border-color: var(--primary); }
+    .loc-card.selected { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .loc-card-city { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+    .loc-card-name { font-size: 11.5px; color: var(--muted); }
+    .loc-card.selected .loc-card-name { color: rgba(255,255,255,0.6); }
+    .loc-card-hours { font-size: 11px; color: var(--muted); margin-top: 9px; }
+    .loc-card.selected .loc-card-hours { color: rgba(255,255,255,0.5); }
+    .loc-check { position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.18s; }
+    .loc-card.selected .loc-check { opacity: 1; }
+
+    /* MENU */
+    .menu-tabs { display: flex; gap: 6px; margin-bottom: 28px; flex-wrap: wrap; }
+    .menu-tab { padding: 8px 18px; border-radius: 22px; font-size: 12.5px; font-weight: 500; border: 1px solid var(--border); background: transparent; color: var(--muted); transition: all 0.15s; }
+    .menu-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .menu-tab:hover:not(.active) { background: var(--primary-muted); color: var(--primary); border-color: var(--primary); }
+    .dutchie-zone { background: var(--cream); border: 1.5px dashed rgba(139,14,26,0.2); border-radius: var(--radius-lg); min-height: 320px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; text-align: center; padding: 40px; }
+    .dutchie-zone h4 { font-size: 16px; font-weight: 600; color: var(--primary-dark); }
+    .dutchie-zone p { font-size: 13px; color: var(--muted); max-width: 340px; line-height: 1.55; }
+
+    /* REWARDS */
+    .rewards-band { background: var(--primary-dark); padding: 60px 40px; }
+    .rewards-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 56px; }
+    .rewards-text { flex: 1; }
+    .rewards-band .section-label { color: var(--gold); }
+    .rewards-band .section-title { color: #fff; font-size: 30px; }
+    .rewards-band p { font-size: 14px; color: rgba(255,255,255,0.55); margin-top: 12px; margin-bottom: 28px; line-height: 1.7; max-width: 400px; }
+    .rewards-stats { display: flex; gap: 32px; }
+    .rstat-num { font-size: 30px; font-weight: 600; color: var(--gold); }
+    .rstat-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 3px; }
+    .rewards-card { background: var(--cream); border-radius: 18px; padding: 30px 34px; width: 300px; flex-shrink: 0; }
+    .rewards-card h4 { font-size: 17px; font-weight: 600; color: var(--primary-dark); margin-bottom: 7px; }
+    .rewards-card p { font-size: 12.5px; color: var(--muted); margin-bottom: 22px; line-height: 1.55; }
+    .r-input { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 8px; font-family: var(--font); font-size: 13px; background: var(--warm-white); margin-bottom: 10px; color: var(--charcoal); outline: none; transition: border-color 0.2s; }
+    .r-input:focus { border-color: var(--primary); }
+    .btn-rewards { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; transition: background 0.2s; }
+    .btn-rewards:hover { background: var(--primary-dark); }
+
+    /* BLOG */
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+    .blog-card { background: var(--warm-white); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+    .blog-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .blog-img { height: 152px; background: var(--primary-muted); display: flex; align-items: center; justify-content: center; position: relative; }
+    .blog-tag { position: absolute; top: 12px; left: 12px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 6px; letter-spacing: 0.07em; text-transform: uppercase; }
+    .blog-body { padding: 20px 22px; }
+    .blog-date { font-size: 11px; color: var(--muted); margin-bottom: 7px; }
+    .blog-body h4 { font-size: 14px; font-weight: 600; color: var(--charcoal); line-height: 1.38; margin-bottom: 9px; }
+    .blog-body p { font-size: 12.5px; color: var(--muted); line-height: 1.58; }
+
+    /* PRESS */
+    .press-strip { background: var(--cream); padding: 40px; border-top: 1px solid var(--border); }
+    .press-inner { max-width: 1280px; margin: 0 auto; text-align: center; }
+    .press-label { font-size: 11px; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; font-weight: 500; margin-bottom: 20px; }
+    .press-logos { display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; }
+    .press-logo { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; opacity: 0.55; }
+
+    /* FOOTER */
+    footer { background: var(--primary-dark); color: rgba(255,255,255,0.55); padding: 60px 40px 32px; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-logo { font-size: 15px; font-weight: 600; color: #fff; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+    .footer-brand p { font-size: 12.5px; line-height: 1.65; max-width: 260px; }
+    .footer-badge { margin-top: 18px; font-size: 10.5px; opacity: 0.35; line-height: 1.6; }
+    .footer-col h5 { font-size: 10.5px; letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-bottom: 16px; }
+    .footer-col a { display: block; font-size: 12.5px; color: rgba(255,255,255,0.48); margin-bottom: 9px; transition: color 0.15s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 22px; display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-legal { font-size: 11px; color: rgba(255,255,255,0.28); }
+    .footer-legal a { color: rgba(255,255,255,0.38); text-decoration: underline; }
+    .footer-disclaimer { font-size: 10.5px; color: rgba(255,255,255,0.22); max-width: 500px; line-height: 1.55; margin-top: 7px; }
+    .footer-right { font-size: 11px; color: rgba(255,255,255,0.22); text-align: right; line-height: 1.6; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .header-top { padding: 0 20px; }
+      .hdr-link { display: none; }
+      .hero { flex-direction: column; }
+      .hero-content { padding: 48px 24px; max-width: 100%; }
+      .hero h1 { font-size: 36px; }
+      .hero-visual { width: 100%; height: 220px; }
+      .deals-grid { grid-template-columns: repeat(2, 1fr); }
+      .location-grid { grid-template-columns: repeat(2, 1fr); }
+      .blog-grid { grid-template-columns: 1fr; }
+      .rewards-inner { flex-direction: column; }
+      .rewards-card { width: 100%; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .deals-grid, .location-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .section-wrap, .deals-strip, .rewards-band { padding: 44px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AGE GATE -->
+  <div id="age-gate">
+    <div class="gate-box">
+      <div class="gate-logo">Substance Cannabis Market</div>
+      <h2>Are you 21 or older?</h2>
+      <p>You must be 21 years of age or older to enter this website. By entering, you confirm you are of legal age to purchase cannabis in Oregon.</p>
+      <button class="btn-primary" onclick="enterSite()">Yes, I'm 21 or older</button>
+      <button class="btn-secondary" onclick="window.location.href='https://www.google.com'">No, take me back</button>
+      <div class="gate-links">By entering you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></div>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div id="announcement">
+    <strong>DAILY DEAL:</strong>&nbsp; 20% off all edibles every Tuesday &middot; Use code <strong>EDIBLETUES</strong>
+    &nbsp;&middot;&nbsp; <a href="#">View all specials &rarr;</a>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="location-selector" onclick="goTo('location-section')">
+        <div class="loc-dot"></div>
+        <span id="header-location">Bend &ndash; Empire Ave.</span>
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" style="opacity:0.4"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="logo-wrap">
+        <a href="#" class="logo">
+          <div class="logo-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L10 6H14L11 9L12 13L8 11L4 13L5 9L2 6H6L8 2Z" fill="rgba(255,255,255,0.9)"/></svg></div>
+          Substance
+        </a>
+      </div>
+      <div class="header-actions">
+        <a href="#" class="hdr-link">Deals <span class="nav-badge">HOT</span></a>
+        <a href="#" class="hdr-link gold">Kickback Rewards</a>
+        <button class="cart-btn">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1h2l1.5 7.5h7l1-5H4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="12" r="1" fill="currentColor"/><circle cx="11" cy="12" r="1" fill="currentColor"/></svg>
+          Order Online
+        </button>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <div class="nav-bar-inner">
+        <div class="nav-item active" onclick="goTo('menu-section')">Shop Menu</div>
+        <div class="nav-item">Flower</div>
+        <div class="nav-item">Concentrates</div>
+        <div class="nav-item">Edibles</div>
+        <div class="nav-item">Vape</div>
+        <div class="nav-item">Topicals &amp; CBD</div>
+        <div class="nav-item">Pre-Rolls</div>
+        <div class="nav-item">Deals <span class="nav-badge">HOT</span></div>
+        <div class="nav-item">Rewards &#9662;</div>
+        <div class="nav-item">Resources &#9662;</div>
+        <div class="nav-item" onclick="goTo('location-section')">Locations</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Oregon's Premier Cannabis Market</div>
+      <h1>Quality cannabis,<br><strong>9 locations</strong><br><em>across Oregon.</em></h1>
+      <p>Shop online for curbside or in-store pickup. Knowledgeable staff, lab-tested products, and deals worth coming back for.</p>
+      <div class="hero-ctas">
+        <button class="cta-gold" onclick="goTo('location-section')">Shop Your Location</button>
+        <button class="cta-ghost" onclick="goTo('deals-section')">Today's Deals</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-glow"></div>
+      <div class="hero-icon"><svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M32 8L36 20H48L38 27L42 40L32 33L22 40L26 27L16 20H28L32 8Z" fill="rgba(255,255,255,0.22)"/></svg></div>
+      <div class="hero-location-pill">
+        <div class="open-dot"></div>
+        <div class="pill-text"><strong id="hero-loc-name">Bend &ndash; Empire Ave.</strong>Open today &middot; 8am &ndash; 10pm</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEALS -->
+  <div id="deals-section" class="deals-strip">
+    <div class="section-inner">
+      <div class="section-head">
+        <div><div class="section-label">Daily Specials</div><div class="section-title">Today's Best Deals</div></div>
+        <a href="#" class="section-head-link">View all specials &rarr;</a>
+      </div>
+      <div class="deals-grid">
+        <div class="deal-card">
+          <div class="deal-img"><div class="deal-badge">BOGO</div><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="20" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/><path d="M26 15l2.5 7h7.5l-6 4.5 2.5 7.5L26 30l-6.5 4 2.5-7.5L16 22h7.5L26 15Z" fill="rgba(255,255,255,0.2)"/></svg></div>
+          <div class="deal-body"><h4>Pre-Roll 2-Pack BOGO</h4><p>Buy one 2-pack, get one free. Select brands only.</p><div class="deal-price"><span class="price-now">$12</span><span class="price-was">$24</span></div></div>
+        </div>
+        <div class="deal-card">
+          <div class="deal-img"><div class="deal-badge">25% OFF</div><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><rect x="14" y="18" width="24" height="20" rx="4" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/><path d="M20 18v-3a6 6 0 0 1 12 0v3" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div class="deal-body"><h4>Edibles Tuesday</h4><p>25% off all edibles every Tuesday. No code needed.</p><div class="deal-price"><span class="price-now">From $6</span></div></div>
+        </div>
+        <div class="deal-card">
+          <div class="deal-img"><div class="deal-badge">DEAL</div><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><path d="M16 36c0-9 6-18 10-18s10 9 10 18" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-linecap="round"/><path d="M10 36h32" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div class="deal-body"><h4>Top-Shelf Oz Bundle</h4><p>Select premium flower strains at clearance pricing.</p><div class="deal-price"><span class="price-now">$99/oz</span><span class="price-was">$160</span></div></div>
+        </div>
+        <div class="deal-card">
+          <div class="deal-img"><div class="deal-badge">NEW</div><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><rect x="18" y="13" width="16" height="30" rx="5" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/><circle cx="26" cy="38" r="2.5" fill="rgba(255,255,255,0.2)"/></svg></div>
+          <div class="deal-body"><h4>Vape Cart Bundle</h4><p>Mix &amp; match 3 carts &mdash; distillate and live resin.</p><div class="deal-price"><span class="price-now">3 for $45</span><span class="price-was">$60</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCATION PICKER -->
+  <div id="location-section" class="section-wrap">
+    <div class="section-inner">
+      <div class="section-label">9 Oregon Locations</div>
+      <div class="section-title">Choose your store</div>
+      <div class="section-sub">Select a location to browse its live menu and current specials.</div>
+      <div class="location-grid">
+        <div class="loc-card selected" onclick="selectLocation(this)"><div class="loc-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#6a0b14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="loc-card-city">Bend &ndash; Empire Ave.</div><div class="loc-card-name">Northside &middot; 20365 NE Empire Ave.</div><div class="loc-card-hours">Mon&ndash;Sat 8a&ndash;10p &middot; Sun 8a&ndash;9p</div></div>
+        <div class="loc-card" onclick="selectLocation(this)"><div class="loc-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#6a0b14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="loc-card-city">Bend &ndash; Division St.</div><div class="loc-card-name">Midtown &middot; 1814 NE Division St.</div><div class="loc-card-hours">Sun&ndash;Thu 8a&ndash;9p &middot; Fri&ndash;Sat 8a&ndash;10p</div></div>
+        <div class="loc-card" onclick="selectLocation(this)"><div class="loc-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#6a0b14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="loc-card-city">Bend &ndash; S. Hwy 97</div><div class="loc-card-name">Southside &middot; 61406 S. Hwy 97</div><div class="loc-card-hours">Sun&ndash;Thu 8a&ndash;9p &middot; Fri&ndash;Sat 8a&ndash;10p</div></div>
+        <div class="loc-card" onclick="selectLocation(this)"><div class="loc-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#6a0b14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="loc-card-city">Medford &ndash; McAndrews</div><div class="loc-card-name">1749 E. McAndrews Rd.</div><div class="loc-card-hours">Mon&ndash;Fri 8a&ndash;9p &middot; Sat&ndash;Sun 9a&ndash;9p</div></div>
+        <div class="loc-card" onclick="selectLocation(this)"><div class="loc-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#6a0b14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="loc-card-city">Medford &ndash; Crater Lake</div><div class="loc-card-name">3425 Crater Lake Hwy</div><div class="loc-card-hours">Mon&ndash;Fri 8a&ndash;9p &middot; Sat&ndash;Sun 9a&ndash;9p</div></div>
+        <div class="loc-card" onclick="selectLocation(this)"><div class="loc-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#6a0b14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="loc-card-city">Springfield</div><div class="loc-card-name">2329 Olympic St.</div><div class="loc-card-hours">Mon&ndash;Sat 9a&ndash;9p &middot; Sun 9a&ndash;8p</div></div>
+        <div class="loc-card" onclick="selectLocation(this)"><div class="loc-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#6a0b14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="loc-card-city">Cottage Grove</div><div class="loc-card-name">2715 Row River Rd.</div><div class="loc-card-hours">Mon&ndash;Sat 9a&ndash;9p &middot; Sun 9a&ndash;8p</div></div>
+        <div class="loc-card" onclick="selectLocation(this)"><div class="loc-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#6a0b14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="loc-card-city">Ashland</div><div class="loc-card-name">1526 Siskiyou Blvd.</div><div class="loc-card-hours">Mon&ndash;Sat 9a&ndash;9p &middot; Sun 9a&ndash;8p</div></div>
+        <div class="loc-card" onclick="selectLocation(this)"><div class="loc-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#6a0b14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="loc-card-city">Gold Hill</div><div class="loc-card-name">315 2nd Ave.</div><div class="loc-card-hours">Mon&ndash;Sat 9a&ndash;9p &middot; Sun 1p&ndash;9p</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DUTCHIE MENU -->
+  <div id="menu-section" class="section-wrap" style="padding-top:0;">
+    <div class="section-inner">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div><div class="section-label">Live Inventory</div><div class="section-title" id="menu-title">Shop Bend &ndash; Empire Ave.</div></div>
+        <span style="font-size:12px;color:var(--muted);">Updated in real-time via Dutchie</span>
+      </div>
+      <div class="menu-tabs">
+        <button class="menu-tab active">All Products</button>
+        <button class="menu-tab">Flower</button>
+        <button class="menu-tab">Pre-Rolls</button>
+        <button class="menu-tab">Concentrates</button>
+        <button class="menu-tab">Edibles</button>
+        <button class="menu-tab">Vape</button>
+        <button class="menu-tab">Topicals</button>
+        <button class="menu-tab">CBD</button>
+      </div>
+      <div class="dutchie-zone">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 8L27 18H38L29.5 24L32.5 34L24 28L15.5 34L18.5 24L10 18H21L24 8Z" fill="var(--primary)" opacity="0.25"/></svg>
+        <h4>Dutchie Menu Loads Here</h4>
+        <p>The live product menu for the selected location will be injected dynamically via the Dutchie embed script.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REWARDS -->
+  <div class="rewards-band">
+    <div class="rewards-inner">
+      <div class="rewards-text">
+        <div class="section-label">Kickback Rewards</div>
+        <div class="section-title">Earn points on every purchase.</div>
+        <p>Join Oregon's most rewarding cannabis loyalty program. Earn 1 point per dollar spent, then redeem for discounts, free products, and exclusive merch.</p>
+        <div class="rewards-stats">
+          <div><div class="rstat-num">1pt</div><div class="rstat-label">per $1 spent</div></div>
+          <div><div class="rstat-num">100+</div><div class="rstat-label">ways to redeem</div></div>
+          <div><div class="rstat-num">Free</div><div class="rstat-label">to join</div></div>
+        </div>
+      </div>
+      <div class="rewards-card">
+        <h4>Join Kickback Rewards</h4>
+        <p>Sign up and start earning on your very next visit.</p>
+        <input class="r-input" type="email" placeholder="Email address">
+        <input class="r-input" type="tel" placeholder="Phone number">
+        <button class="btn-rewards">Create My Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOG -->
+  <div class="section-wrap alt">
+    <div class="section-inner">
+      <div class="section-head">
+        <div><div class="section-label">News &amp; Education</div><div class="section-title">From the Substance blog</div></div>
+        <a href="#" class="section-head-link">View all posts &rarr;</a>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card"><div class="blog-img"><div class="blog-tag">Education</div><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13" stroke="var(--primary)" stroke-width="1.5" opacity="0.35"/><path d="M20 13v7l4 2" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/></svg></div><div class="blog-body"><div class="blog-date">March 10, 2026</div><h4>Cannabis Trichomes: Tiny Powerhouses of Potency and Flavor</h4><p>A deep dive into the resin glands that determine everything from aroma to effect.</p></div></div>
+        <div class="blog-card"><div class="blog-img"><div class="blog-tag">Growing</div><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M20 34V18M20 18C20 10 12 8 12 8s2 10 8 10M20 18C20 10 28 8 28 8s-2 10-8 10" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/></svg></div><div class="blog-body"><div class="blog-date">March 3, 2026</div><h4>IPM in Cannabis Cultivation: Predators, Not Pesticides</h4><p>How Oregon growers use integrated pest management to produce cleaner flower.</p></div></div>
+        <div class="blog-card"><div class="blog-img"><div class="blog-tag">Culture</div><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M10 30l4-9 6 4 6-9 4 7" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/><rect x="8" y="10" width="24" height="20" rx="3" stroke="var(--primary)" stroke-width="1.5" opacity="0.35"/></svg></div><div class="blog-body"><div class="blog-date">Feb 24, 2026</div><h4>Cannabis Culinary World: Chefs, Restaurants &amp; Elevated Dining</h4><p>Inside the growing scene of cannabis-infused fine dining across the Pacific Northwest.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRESS -->
+  <div class="press-strip">
+    <div class="press-inner">
+      <div class="press-label">As featured in</div>
+      <div class="press-logos">
+        <span class="press-logo">DOPE Magazine</span>
+        <span class="press-logo">The Oregonian</span>
+        <span class="press-logo">OPB</span>
+        <span class="press-logo">Source Weekly</span>
+        <span class="press-logo">The Bulletin</span>
+        <span class="press-logo">Leafly</span>
+        <span class="press-logo">1859 Oregon</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">Substance Cannabis Market</div>
+          <p>Oregon's most trusted multi-location cannabis dispensary. Lab-tested products, knowledgeable staff, and a rewards program that gives back.</p>
+          <div class="footer-badge">Recreational &amp; Medical &middot; Curbside Pickup Available<br>Licensed Oregon Cannabis Retailer &middot; OLCC License #</div>
+        </div>
+        <div class="footer-col">
+          <h5>Locations</h5>
+          <a href="#">Bend &ndash; Empire Ave.</a><a href="#">Bend &ndash; Division St.</a><a href="#">Bend &ndash; S. Hwy 97</a><a href="#">Medford &ndash; McAndrews</a><a href="#">Medford &ndash; Crater Lake</a><a href="#">Springfield</a><a href="#">Cottage Grove</a><a href="#">Ashland</a><a href="#">Gold Hill</a>
+        </div>
+        <div class="footer-col">
+          <h5>Resources</h5>
+          <a href="#">Blog &amp; Education</a><a href="#">Medical Card Info</a><a href="#">FAQs</a><a href="#">Product Guides</a><a href="#">Suppliers</a><a href="#">Careers</a><a href="#">Vendor Partnership</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="#">About Substance</a><a href="#">Kickback Rewards</a><a href="#">Contact Us</a><a href="#">Press</a><a href="#">Accessibility</a><a href="#">Sitemap</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>
+          <div class="footer-legal">&copy; 2026 Substance Cannabis Market &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms of Service</a> &nbsp;&middot;&nbsp; <a href="#">Accessibility</a></div>
+          <div class="footer-disclaimer">For use by adults 21 years of age and older. Do not operate a vehicle or machinery under the influence of cannabis. Keep out of the reach of children.</div>
+        </div>
+        <div class="footer-right">Substance Cannabis Market<br>substancemarket.com</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function enterSite() {
+      sessionStorage.setItem('ageVerified', 'true');
+      document.getElementById('age-gate').style.display = 'none';
+    }
+    if (sessionStorage.getItem('ageVerified') === 'true') {
+      document.getElementById('age-gate').style.display = 'none';
+    }
+    function goTo(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function selectLocation(card) {
+      document.querySelectorAll('.loc-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      const city = card.querySelector('.loc-card-city').textContent;
+      document.getElementById('header-location').textContent = city;
+      document.getElementById('menu-title').textContent = 'Shop ' + city;
+      document.getElementById('hero-loc-name').textContent = city;
+      setTimeout(() => goTo('menu-section'), 100);
+    }
+    document.querySelectorAll('.menu-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
